@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blockchain Voting System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🗳 Blockchain Voting System</h1>
+
+<button class="connect" onclick="connectWallet()">Connect Wallet</button>
+
+<div class="admin">
+
+<h2>Admin Panel</h2>
+
+<input id="voterAddress" placeholder="Enter Voter Address">
+
+<button onclick="registerVoter()">Register Voter</button>
+
+<button onclick="startElection()">Start Election</button>
+
+<button onclick="stopElection()">Stop Election</button>
+
+</div>
+
+<div class="candidates">
+
+<h2>Vote for Candidate</h2>
+
+<button class="vote" onclick="vote(0)">Vote Alice</button>
+<button class="vote" onclick="vote(1)">Vote Bob</button>
+<button class="vote" onclick="vote(2)">Vote Charlie</button>
+
+</div>
+
+<div class="results">
+
+<h2>Live Results</h2>
+
+<button onclick="getResults()">Show Results</button>
+
+<canvas id="voteChart"></canvas>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

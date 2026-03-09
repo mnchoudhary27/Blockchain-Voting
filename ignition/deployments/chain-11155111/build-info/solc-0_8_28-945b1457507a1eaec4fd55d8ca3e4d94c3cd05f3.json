@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-945b1457507a1eaec4fd55d8ca3e4d94c3cd05f3",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/Voting.sol": "project/contracts/Voting.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Voting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.28;\r\n\r\ncontract Voting {\r\n\r\n    struct Candidate {\r\n        string name;\r\n        uint voteCount;\r\n    }\r\n\r\n    address public admin;\r\n    bool public electionActive;\r\n\r\n    mapping(address => bool) public voters;\r\n    mapping(address => bool) public registeredVoters;\r\n\r\n    Candidate[] public candidates;\r\n\r\n    constructor(string[] memory candidateNames) {\r\n\r\n        admin = msg.sender;\r\n\r\n        for(uint i = 0; i < candidateNames.length; i++){\r\n            candidates.push(Candidate(candidateNames[i], 0));\r\n        }\r\n\r\n    }\r\n\r\n    function registerVoter(address voter) public {\r\n\r\n        require(msg.sender == admin, \"Only admin can register\");\r\n\r\n        registeredVoters[voter] = true;\r\n\r\n    }\r\n\r\n    function startElection() public {\r\n\r\n        require(msg.sender == admin, \"Only admin\");\r\n\r\n        electionActive = true;\r\n\r\n    }\r\n\r\n    function stopElection() public {\r\n\r\n        require(msg.sender == admin, \"Only admin\");\r\n\r\n        electionActive = false;\r\n\r\n    }\r\n\r\n    function vote(uint candidateIndex) public {\r\n\r\n        require(electionActive == true, \"Election not active\");\r\n\r\n        require(registeredVoters[msg.sender] == true, \"Not registered voter\");\r\n\r\n        require(!voters[msg.sender], \"Already voted\");\r\n\r\n        voters[msg.sender] = true;\r\n\r\n        candidates[candidateIndex].voteCount++;\r\n\r\n    }\r\n\r\n    function getCandidate(uint index) public view returns(string memory, uint){\r\n\r\n        Candidate memory c = candidates[index];\r\n\r\n        return (c.name, c.voteCount);\r\n\r\n    }\r\n\r\n}"
+      }
+    }
+  }
+}
